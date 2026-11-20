@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LayoutRouteImport } from './routes/_layout'
+import { Route as DashboardRouteRouteImport } from './routes/dashboard/route'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RecoverPasswordRouteImport } from './routes/recover-password'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -18,9 +19,22 @@ import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
 import { Route as LayoutAdminRouteImport } from './routes/_layout/admin'
 import { Route as LayoutItemsRouteImport } from './routes/_layout/items'
 import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
+import { Route as DashboardLayoutRouteImport } from './routes/dashboard/_layout'
+import { Route as DashboardLayoutAnalyticsRouteImport } from './routes/dashboard/_layout/analytics'
+import { Route as DashboardLayoutApiKeysRouteImport } from './routes/dashboard/_layout/api-keys'
+import { Route as DashboardLayoutConnectionsRouteImport } from './routes/dashboard/_layout/connections'
+import { Route as DashboardLayoutHomeRouteImport } from './routes/dashboard/_layout/home'
+import { Route as DashboardLayoutLogsRouteImport } from './routes/dashboard/_layout/logs'
+import { Route as DashboardLayoutPostsRouteImport } from './routes/dashboard/_layout/posts'
+import { Route as DashboardLayoutSettingsRouteImport } from './routes/dashboard/_layout/settings'
 
 const LayoutRoute = LayoutRouteImport.update({
   id: '/_layout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRouteRoute = DashboardRouteRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -63,8 +77,50 @@ const LayoutSettingsRoute = LayoutSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => LayoutRoute,
 } as any)
+const DashboardLayoutRoute = DashboardLayoutRouteImport.update({
+  id: '/_layout',
+  getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardLayoutAnalyticsRoute =
+  DashboardLayoutAnalyticsRouteImport.update({
+    id: '/analytics',
+    path: '/analytics',
+    getParentRoute: () => DashboardLayoutRoute,
+  } as any)
+const DashboardLayoutApiKeysRoute = DashboardLayoutApiKeysRouteImport.update({
+  id: '/api-keys',
+  path: '/api-keys',
+  getParentRoute: () => DashboardLayoutRoute,
+} as any)
+const DashboardLayoutConnectionsRoute =
+  DashboardLayoutConnectionsRouteImport.update({
+    id: '/connections',
+    path: '/connections',
+    getParentRoute: () => DashboardLayoutRoute,
+  } as any)
+const DashboardLayoutHomeRoute = DashboardLayoutHomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => DashboardLayoutRoute,
+} as any)
+const DashboardLayoutLogsRoute = DashboardLayoutLogsRouteImport.update({
+  id: '/logs',
+  path: '/logs',
+  getParentRoute: () => DashboardLayoutRoute,
+} as any)
+const DashboardLayoutPostsRoute = DashboardLayoutPostsRouteImport.update({
+  id: '/posts',
+  path: '/posts',
+  getParentRoute: () => DashboardLayoutRoute,
+} as any)
+const DashboardLayoutSettingsRoute = DashboardLayoutSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => DashboardLayoutRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
+  '/dashboard': typeof DashboardRouteRouteWithChildren
   '/': typeof LayoutIndexRoute
   '/login': typeof LoginRoute
   '/recover-password': typeof RecoverPasswordRoute
@@ -73,8 +129,16 @@ export interface FileRoutesByFullPath {
   '/admin': typeof LayoutAdminRoute
   '/items': typeof LayoutItemsRoute
   '/settings': typeof LayoutSettingsRoute
+  '/dashboard/analytics': typeof DashboardLayoutAnalyticsRoute
+  '/dashboard/api-keys': typeof DashboardLayoutApiKeysRoute
+  '/dashboard/connections': typeof DashboardLayoutConnectionsRoute
+  '/dashboard/home': typeof DashboardLayoutHomeRoute
+  '/dashboard/logs': typeof DashboardLayoutLogsRoute
+  '/dashboard/posts': typeof DashboardLayoutPostsRoute
+  '/dashboard/settings': typeof DashboardLayoutSettingsRoute
 }
 export interface FileRoutesByTo {
+  '/dashboard': typeof DashboardRouteRouteWithChildren
   '/login': typeof LoginRoute
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -83,9 +147,17 @@ export interface FileRoutesByTo {
   '/items': typeof LayoutItemsRoute
   '/settings': typeof LayoutSettingsRoute
   '/': typeof LayoutIndexRoute
+  '/dashboard/analytics': typeof DashboardLayoutAnalyticsRoute
+  '/dashboard/api-keys': typeof DashboardLayoutApiKeysRoute
+  '/dashboard/connections': typeof DashboardLayoutConnectionsRoute
+  '/dashboard/home': typeof DashboardLayoutHomeRoute
+  '/dashboard/logs': typeof DashboardLayoutLogsRoute
+  '/dashboard/posts': typeof DashboardLayoutPostsRoute
+  '/dashboard/settings': typeof DashboardLayoutSettingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/dashboard': typeof DashboardRouteRouteWithChildren
   '/_layout': typeof LayoutRouteWithChildren
   '/login': typeof LoginRoute
   '/recover-password': typeof RecoverPasswordRoute
@@ -94,11 +166,20 @@ export interface FileRoutesById {
   '/_layout/admin': typeof LayoutAdminRoute
   '/_layout/items': typeof LayoutItemsRoute
   '/_layout/settings': typeof LayoutSettingsRoute
+  '/dashboard/_layout': typeof DashboardLayoutRouteWithChildren
   '/_layout/': typeof LayoutIndexRoute
+  '/dashboard/_layout/analytics': typeof DashboardLayoutAnalyticsRoute
+  '/dashboard/_layout/api-keys': typeof DashboardLayoutApiKeysRoute
+  '/dashboard/_layout/connections': typeof DashboardLayoutConnectionsRoute
+  '/dashboard/_layout/home': typeof DashboardLayoutHomeRoute
+  '/dashboard/_layout/logs': typeof DashboardLayoutLogsRoute
+  '/dashboard/_layout/posts': typeof DashboardLayoutPostsRoute
+  '/dashboard/_layout/settings': typeof DashboardLayoutSettingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/dashboard'
     | '/'
     | '/login'
     | '/recover-password'
@@ -107,8 +188,16 @@ export interface FileRouteTypes {
     | '/admin'
     | '/items'
     | '/settings'
+    | '/dashboard/analytics'
+    | '/dashboard/api-keys'
+    | '/dashboard/connections'
+    | '/dashboard/home'
+    | '/dashboard/logs'
+    | '/dashboard/posts'
+    | '/dashboard/settings'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/dashboard'
     | '/login'
     | '/recover-password'
     | '/reset-password'
@@ -117,8 +206,16 @@ export interface FileRouteTypes {
     | '/items'
     | '/settings'
     | '/'
+    | '/dashboard/analytics'
+    | '/dashboard/api-keys'
+    | '/dashboard/connections'
+    | '/dashboard/home'
+    | '/dashboard/logs'
+    | '/dashboard/posts'
+    | '/dashboard/settings'
   id:
     | '__root__'
+    | '/dashboard'
     | '/_layout'
     | '/login'
     | '/recover-password'
@@ -127,10 +224,19 @@ export interface FileRouteTypes {
     | '/_layout/admin'
     | '/_layout/items'
     | '/_layout/settings'
+    | '/dashboard/_layout'
     | '/_layout/'
+    | '/dashboard/_layout/analytics'
+    | '/dashboard/_layout/api-keys'
+    | '/dashboard/_layout/connections'
+    | '/dashboard/_layout/home'
+    | '/dashboard/_layout/logs'
+    | '/dashboard/_layout/posts'
+    | '/dashboard/_layout/settings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  DashboardRouteRoute: typeof DashboardRouteRouteWithChildren
   LayoutRoute: typeof LayoutRouteWithChildren
   LoginRoute: typeof LoginRoute
   RecoverPasswordRoute: typeof RecoverPasswordRoute
@@ -145,6 +251,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof LayoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -203,8 +316,100 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutSettingsRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/dashboard/_layout': {
+      id: '/dashboard/_layout'
+      path: ''
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardLayoutRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/_layout/analytics': {
+      id: '/dashboard/_layout/analytics'
+      path: '/analytics'
+      fullPath: '/dashboard/analytics'
+      preLoaderRoute: typeof DashboardLayoutAnalyticsRouteImport
+      parentRoute: typeof DashboardLayoutRoute
+    }
+    '/dashboard/_layout/api-keys': {
+      id: '/dashboard/_layout/api-keys'
+      path: '/api-keys'
+      fullPath: '/dashboard/api-keys'
+      preLoaderRoute: typeof DashboardLayoutApiKeysRouteImport
+      parentRoute: typeof DashboardLayoutRoute
+    }
+    '/dashboard/_layout/connections': {
+      id: '/dashboard/_layout/connections'
+      path: '/connections'
+      fullPath: '/dashboard/connections'
+      preLoaderRoute: typeof DashboardLayoutConnectionsRouteImport
+      parentRoute: typeof DashboardLayoutRoute
+    }
+    '/dashboard/_layout/home': {
+      id: '/dashboard/_layout/home'
+      path: '/home'
+      fullPath: '/dashboard/home'
+      preLoaderRoute: typeof DashboardLayoutHomeRouteImport
+      parentRoute: typeof DashboardLayoutRoute
+    }
+    '/dashboard/_layout/logs': {
+      id: '/dashboard/_layout/logs'
+      path: '/logs'
+      fullPath: '/dashboard/logs'
+      preLoaderRoute: typeof DashboardLayoutLogsRouteImport
+      parentRoute: typeof DashboardLayoutRoute
+    }
+    '/dashboard/_layout/posts': {
+      id: '/dashboard/_layout/posts'
+      path: '/posts'
+      fullPath: '/dashboard/posts'
+      preLoaderRoute: typeof DashboardLayoutPostsRouteImport
+      parentRoute: typeof DashboardLayoutRoute
+    }
+    '/dashboard/_layout/settings': {
+      id: '/dashboard/_layout/settings'
+      path: '/settings'
+      fullPath: '/dashboard/settings'
+      preLoaderRoute: typeof DashboardLayoutSettingsRouteImport
+      parentRoute: typeof DashboardLayoutRoute
+    }
   }
 }
+
+interface DashboardLayoutRouteChildren {
+  DashboardLayoutAnalyticsRoute: typeof DashboardLayoutAnalyticsRoute
+  DashboardLayoutApiKeysRoute: typeof DashboardLayoutApiKeysRoute
+  DashboardLayoutConnectionsRoute: typeof DashboardLayoutConnectionsRoute
+  DashboardLayoutHomeRoute: typeof DashboardLayoutHomeRoute
+  DashboardLayoutLogsRoute: typeof DashboardLayoutLogsRoute
+  DashboardLayoutPostsRoute: typeof DashboardLayoutPostsRoute
+  DashboardLayoutSettingsRoute: typeof DashboardLayoutSettingsRoute
+}
+
+const DashboardLayoutRouteChildren: DashboardLayoutRouteChildren = {
+  DashboardLayoutAnalyticsRoute: DashboardLayoutAnalyticsRoute,
+  DashboardLayoutApiKeysRoute: DashboardLayoutApiKeysRoute,
+  DashboardLayoutConnectionsRoute: DashboardLayoutConnectionsRoute,
+  DashboardLayoutHomeRoute: DashboardLayoutHomeRoute,
+  DashboardLayoutLogsRoute: DashboardLayoutLogsRoute,
+  DashboardLayoutPostsRoute: DashboardLayoutPostsRoute,
+  DashboardLayoutSettingsRoute: DashboardLayoutSettingsRoute,
+}
+
+const DashboardLayoutRouteWithChildren = DashboardLayoutRoute._addFileChildren(
+  DashboardLayoutRouteChildren,
+)
+
+interface DashboardRouteRouteChildren {
+  DashboardLayoutRoute: typeof DashboardLayoutRouteWithChildren
+}
+
+const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
+  DashboardLayoutRoute: DashboardLayoutRouteWithChildren,
+}
+
+const DashboardRouteRouteWithChildren = DashboardRouteRoute._addFileChildren(
+  DashboardRouteRouteChildren,
+)
 
 interface LayoutRouteChildren {
   LayoutAdminRoute: typeof LayoutAdminRoute
@@ -224,6 +429,7 @@ const LayoutRouteWithChildren =
   LayoutRoute._addFileChildren(LayoutRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
+  DashboardRouteRoute: DashboardRouteRouteWithChildren,
   LayoutRoute: LayoutRouteWithChildren,
   LoginRoute: LoginRoute,
   RecoverPasswordRoute: RecoverPasswordRoute,
