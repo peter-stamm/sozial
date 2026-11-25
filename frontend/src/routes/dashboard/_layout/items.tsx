@@ -17,7 +17,7 @@ function getItemsQueryOptions() {
   }
 }
 
-export const Route = createFileRoute("/_layout/items")({
+export const Route = createFileRoute("/dashboard/_layout/items")({
   component: Items,
   head: () => ({
     meta: [

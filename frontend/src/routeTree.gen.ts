@@ -16,14 +16,14 @@ import { Route as RecoverPasswordRouteImport } from './routes/recover-password'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
-import { Route as LayoutAdminRouteImport } from './routes/_layout/admin'
-import { Route as LayoutItemsRouteImport } from './routes/_layout/items'
-import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
 import { Route as DashboardLayoutRouteImport } from './routes/dashboard/_layout'
+import { Route as DashboardLayoutIndexRouteImport } from './routes/dashboard/_layout/index'
+import { Route as DashboardLayoutAdminRouteImport } from './routes/dashboard/_layout/admin'
 import { Route as DashboardLayoutAnalyticsRouteImport } from './routes/dashboard/_layout/analytics'
 import { Route as DashboardLayoutApiKeysRouteImport } from './routes/dashboard/_layout/api-keys'
 import { Route as DashboardLayoutConnectionsRouteImport } from './routes/dashboard/_layout/connections'
 import { Route as DashboardLayoutHomeRouteImport } from './routes/dashboard/_layout/home'
+import { Route as DashboardLayoutItemsRouteImport } from './routes/dashboard/_layout/items'
 import { Route as DashboardLayoutLogsRouteImport } from './routes/dashboard/_layout/logs'
 import { Route as DashboardLayoutPostsRouteImport } from './routes/dashboard/_layout/posts'
 import { Route as DashboardLayoutSettingsRouteImport } from './routes/dashboard/_layout/settings'
@@ -62,24 +62,19 @@ const LayoutIndexRoute = LayoutIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LayoutRoute,
 } as any)
-const LayoutAdminRoute = LayoutAdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => LayoutRoute,
-} as any)
-const LayoutItemsRoute = LayoutItemsRouteImport.update({
-  id: '/items',
-  path: '/items',
-  getParentRoute: () => LayoutRoute,
-} as any)
-const LayoutSettingsRoute = LayoutSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => LayoutRoute,
-} as any)
 const DashboardLayoutRoute = DashboardLayoutRouteImport.update({
   id: '/_layout',
   getParentRoute: () => DashboardRouteRoute,
+} as any)
+const DashboardLayoutIndexRoute = DashboardLayoutIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardLayoutRoute,
+} as any)
+const DashboardLayoutAdminRoute = DashboardLayoutAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => DashboardLayoutRoute,
 } as any)
 const DashboardLayoutAnalyticsRoute =
   DashboardLayoutAnalyticsRouteImport.update({
@@ -101,6 +96,11 @@ const DashboardLayoutConnectionsRoute =
 const DashboardLayoutHomeRoute = DashboardLayoutHomeRouteImport.update({
   id: '/home',
   path: '/home',
+  getParentRoute: () => DashboardLayoutRoute,
+} as any)
+const DashboardLayoutItemsRoute = DashboardLayoutItemsRouteImport.update({
+  id: '/items',
+  path: '/items',
   getParentRoute: () => DashboardLayoutRoute,
 } as any)
 const DashboardLayoutLogsRoute = DashboardLayoutLogsRouteImport.update({
@@ -126,31 +126,30 @@ export interface FileRoutesByFullPath {
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
-  '/admin': typeof LayoutAdminRoute
-  '/items': typeof LayoutItemsRoute
-  '/settings': typeof LayoutSettingsRoute
+  '/dashboard/admin': typeof DashboardLayoutAdminRoute
   '/dashboard/analytics': typeof DashboardLayoutAnalyticsRoute
   '/dashboard/api-keys': typeof DashboardLayoutApiKeysRoute
   '/dashboard/connections': typeof DashboardLayoutConnectionsRoute
   '/dashboard/home': typeof DashboardLayoutHomeRoute
+  '/dashboard/items': typeof DashboardLayoutItemsRoute
   '/dashboard/logs': typeof DashboardLayoutLogsRoute
   '/dashboard/posts': typeof DashboardLayoutPostsRoute
   '/dashboard/settings': typeof DashboardLayoutSettingsRoute
+  '/dashboard/': typeof DashboardLayoutIndexRoute
 }
 export interface FileRoutesByTo {
-  '/dashboard': typeof DashboardRouteRouteWithChildren
+  '/dashboard': typeof DashboardLayoutIndexRoute
   '/login': typeof LoginRoute
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
-  '/admin': typeof LayoutAdminRoute
-  '/items': typeof LayoutItemsRoute
-  '/settings': typeof LayoutSettingsRoute
   '/': typeof LayoutIndexRoute
+  '/dashboard/admin': typeof DashboardLayoutAdminRoute
   '/dashboard/analytics': typeof DashboardLayoutAnalyticsRoute
   '/dashboard/api-keys': typeof DashboardLayoutApiKeysRoute
   '/dashboard/connections': typeof DashboardLayoutConnectionsRoute
   '/dashboard/home': typeof DashboardLayoutHomeRoute
+  '/dashboard/items': typeof DashboardLayoutItemsRoute
   '/dashboard/logs': typeof DashboardLayoutLogsRoute
   '/dashboard/posts': typeof DashboardLayoutPostsRoute
   '/dashboard/settings': typeof DashboardLayoutSettingsRoute
@@ -163,18 +162,18 @@ export interface FileRoutesById {
   '/recover-password': typeof RecoverPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
-  '/_layout/admin': typeof LayoutAdminRoute
-  '/_layout/items': typeof LayoutItemsRoute
-  '/_layout/settings': typeof LayoutSettingsRoute
   '/dashboard/_layout': typeof DashboardLayoutRouteWithChildren
   '/_layout/': typeof LayoutIndexRoute
+  '/dashboard/_layout/admin': typeof DashboardLayoutAdminRoute
   '/dashboard/_layout/analytics': typeof DashboardLayoutAnalyticsRoute
   '/dashboard/_layout/api-keys': typeof DashboardLayoutApiKeysRoute
   '/dashboard/_layout/connections': typeof DashboardLayoutConnectionsRoute
   '/dashboard/_layout/home': typeof DashboardLayoutHomeRoute
+  '/dashboard/_layout/items': typeof DashboardLayoutItemsRoute
   '/dashboard/_layout/logs': typeof DashboardLayoutLogsRoute
   '/dashboard/_layout/posts': typeof DashboardLayoutPostsRoute
   '/dashboard/_layout/settings': typeof DashboardLayoutSettingsRoute
+  '/dashboard/_layout/': typeof DashboardLayoutIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -185,16 +184,16 @@ export interface FileRouteTypes {
     | '/recover-password'
     | '/reset-password'
     | '/signup'
-    | '/admin'
-    | '/items'
-    | '/settings'
+    | '/dashboard/admin'
     | '/dashboard/analytics'
     | '/dashboard/api-keys'
     | '/dashboard/connections'
     | '/dashboard/home'
+    | '/dashboard/items'
     | '/dashboard/logs'
     | '/dashboard/posts'
     | '/dashboard/settings'
+    | '/dashboard/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/dashboard'
@@ -202,14 +201,13 @@ export interface FileRouteTypes {
     | '/recover-password'
     | '/reset-password'
     | '/signup'
-    | '/admin'
-    | '/items'
-    | '/settings'
     | '/'
+    | '/dashboard/admin'
     | '/dashboard/analytics'
     | '/dashboard/api-keys'
     | '/dashboard/connections'
     | '/dashboard/home'
+    | '/dashboard/items'
     | '/dashboard/logs'
     | '/dashboard/posts'
     | '/dashboard/settings'
@@ -221,18 +219,18 @@ export interface FileRouteTypes {
     | '/recover-password'
     | '/reset-password'
     | '/signup'
-    | '/_layout/admin'
-    | '/_layout/items'
-    | '/_layout/settings'
     | '/dashboard/_layout'
     | '/_layout/'
+    | '/dashboard/_layout/admin'
     | '/dashboard/_layout/analytics'
     | '/dashboard/_layout/api-keys'
     | '/dashboard/_layout/connections'
     | '/dashboard/_layout/home'
+    | '/dashboard/_layout/items'
     | '/dashboard/_layout/logs'
     | '/dashboard/_layout/posts'
     | '/dashboard/_layout/settings'
+    | '/dashboard/_layout/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -295,33 +293,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutIndexRouteImport
       parentRoute: typeof LayoutRoute
     }
-    '/_layout/admin': {
-      id: '/_layout/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof LayoutAdminRouteImport
-      parentRoute: typeof LayoutRoute
-    }
-    '/_layout/items': {
-      id: '/_layout/items'
-      path: '/items'
-      fullPath: '/items'
-      preLoaderRoute: typeof LayoutItemsRouteImport
-      parentRoute: typeof LayoutRoute
-    }
-    '/_layout/settings': {
-      id: '/_layout/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof LayoutSettingsRouteImport
-      parentRoute: typeof LayoutRoute
-    }
     '/dashboard/_layout': {
       id: '/dashboard/_layout'
       path: ''
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardLayoutRouteImport
       parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/_layout/': {
+      id: '/dashboard/_layout/'
+      path: '/'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardLayoutIndexRouteImport
+      parentRoute: typeof DashboardLayoutRoute
+    }
+    '/dashboard/_layout/admin': {
+      id: '/dashboard/_layout/admin'
+      path: '/admin'
+      fullPath: '/dashboard/admin'
+      preLoaderRoute: typeof DashboardLayoutAdminRouteImport
+      parentRoute: typeof DashboardLayoutRoute
     }
     '/dashboard/_layout/analytics': {
       id: '/dashboard/_layout/analytics'
@@ -351,6 +342,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardLayoutHomeRouteImport
       parentRoute: typeof DashboardLayoutRoute
     }
+    '/dashboard/_layout/items': {
+      id: '/dashboard/_layout/items'
+      path: '/items'
+      fullPath: '/dashboard/items'
+      preLoaderRoute: typeof DashboardLayoutItemsRouteImport
+      parentRoute: typeof DashboardLayoutRoute
+    }
     '/dashboard/_layout/logs': {
       id: '/dashboard/_layout/logs'
       path: '/logs'
@@ -376,23 +374,29 @@ declare module '@tanstack/react-router' {
 }
 
 interface DashboardLayoutRouteChildren {
+  DashboardLayoutAdminRoute: typeof DashboardLayoutAdminRoute
   DashboardLayoutAnalyticsRoute: typeof DashboardLayoutAnalyticsRoute
   DashboardLayoutApiKeysRoute: typeof DashboardLayoutApiKeysRoute
   DashboardLayoutConnectionsRoute: typeof DashboardLayoutConnectionsRoute
   DashboardLayoutHomeRoute: typeof DashboardLayoutHomeRoute
+  DashboardLayoutItemsRoute: typeof DashboardLayoutItemsRoute
   DashboardLayoutLogsRoute: typeof DashboardLayoutLogsRoute
   DashboardLayoutPostsRoute: typeof DashboardLayoutPostsRoute
   DashboardLayoutSettingsRoute: typeof DashboardLayoutSettingsRoute
+  DashboardLayoutIndexRoute: typeof DashboardLayoutIndexRoute
 }
 
 const DashboardLayoutRouteChildren: DashboardLayoutRouteChildren = {
+  DashboardLayoutAdminRoute: DashboardLayoutAdminRoute,
   DashboardLayoutAnalyticsRoute: DashboardLayoutAnalyticsRoute,
   DashboardLayoutApiKeysRoute: DashboardLayoutApiKeysRoute,
   DashboardLayoutConnectionsRoute: DashboardLayoutConnectionsRoute,
   DashboardLayoutHomeRoute: DashboardLayoutHomeRoute,
+  DashboardLayoutItemsRoute: DashboardLayoutItemsRoute,
   DashboardLayoutLogsRoute: DashboardLayoutLogsRoute,
   DashboardLayoutPostsRoute: DashboardLayoutPostsRoute,
   DashboardLayoutSettingsRoute: DashboardLayoutSettingsRoute,
+  DashboardLayoutIndexRoute: DashboardLayoutIndexRoute,
 }
 
 const DashboardLayoutRouteWithChildren = DashboardLayoutRoute._addFileChildren(
@@ -412,16 +416,10 @@ const DashboardRouteRouteWithChildren = DashboardRouteRoute._addFileChildren(
 )
 
 interface LayoutRouteChildren {
-  LayoutAdminRoute: typeof LayoutAdminRoute
-  LayoutItemsRoute: typeof LayoutItemsRoute
-  LayoutSettingsRoute: typeof LayoutSettingsRoute
   LayoutIndexRoute: typeof LayoutIndexRoute
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
-  LayoutAdminRoute: LayoutAdminRoute,
-  LayoutItemsRoute: LayoutItemsRoute,
-  LayoutSettingsRoute: LayoutSettingsRoute,
   LayoutIndexRoute: LayoutIndexRoute,
 }
 
