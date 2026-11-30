@@ -10,10 +10,10 @@ type ResourceProps = {
 function ResourceTab(params: ResourceProps) {
     return (
         <div>
-            <h3>{params.heading}</h3>
-            <div>
+            <h3 className="font-display text-2xl mb-2">{params.heading}</h3>
+            <div className="indent-2 font-sans">
                 {params.content.map((item) => (
-                    <div key={item.label}>
+                    <div key={item.label} className="mb-1">
                         <a  href={item.link}>{item.label}</a>
                     </div>
                 ))}
@@ -26,7 +26,7 @@ function ResourceTab(params: ResourceProps) {
 function Footer() {
     return (
     <div className="w-full bg-amber-brand">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-5xl mx-auto py-4">
             <div className="flex items-start justify-between gap-5">
             <ResourceTab heading={"Connectors"} content={
                 [
@@ -67,7 +67,7 @@ function Footer() {
             
         </div>
         <hr className="w-full max-w-6xl bg-black h-px my-5 mx-auto"></hr>
-            <div className="flex gap-10 items-start justify-center">
+            <div className="flex gap-10 items-start justify-center pb-5">
                 <div><a href="/">Terms of Use</a></div>
                 <div><a href="/">Privacy Policy</a></div>
             </div>

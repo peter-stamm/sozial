@@ -69,7 +69,7 @@ function RouteComponent() {
               </h1>
             </div>
           </div>
-          <div className="flex items-center justify-center text-center mt-10 text-lg font-sans font-light max-w-4xl mx-auto leading-8">
+          <div className="flex items-center justify-center text-center mt-10 text-lg font-sans max-w-4xl mx-auto leading-8">
             <motion.p
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -99,9 +99,63 @@ function RouteComponent() {
               More Info
             </motion.button>
           </div>
-
-          
         </div>
+      </section>
+
+      {/* Social Media Section */}
+      <section id="social-media" className="max-w-6xl mx-auto text-center">
+            <h2 className="text-6xl font-serif">
+              <motion.span
+                className={`animated-underline inline-block ${
+                      textReady ? "underline-ready" : ""
+                    }`}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.8 }}
+              >
+                One Integration.
+              </motion.span>{" "}
+              <motion.span
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.8 }}
+                className="inline-block italic"
+              >
+                All Your Accounts.
+              </motion.span>
+            </h2>
+            <p className="text-xl font-display">
+              Connect once and post forever while we handle the technical overhead. Developer apps, refresh tokens, and rate limits 
+            </p>
+
+            {/* Social Media Site Slideshow */}
+            <h3>Supported platforms</h3>
+      </section>
+
+      {/* No Code Automation w/ Node Graph Section */}
+      <section>
+        <h2 className="text-6xl font-serif">
+            <motion.span
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.8 }}
+              className="block"
+            >
+              No Code Automations.
+            </motion.span>
+          </h2>
+        <p className="text-xl font-display">Create, publish, and manage social media content without even looking. Define once, </p>
+
+      </section>
+
+      {/* Developer Section */}
+      <section>
+
+      </section>
+
+      {/* FAQs Section */}
+      <section>
+
       </section>
 
       <Footer />
