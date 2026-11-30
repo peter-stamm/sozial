@@ -131,3 +131,37 @@
   }
 }
 
+.animated-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.animated-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--color-amber-brand);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.animated-underline.underline-ready::after {
+  animation: underline-reveal 0.3s ease-in forwards;
+}
+
+@keyframes underline-reveal {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-underline.underline-ready::after {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+

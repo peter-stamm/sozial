@@ -1,13 +1,18 @@
+import { motion } from "motion/react"
 import { Footer } from '@/components/Homepage/footer'
 import { Navbar } from '@/components/Homepage/navbar'
 import { PaperTexture } from '@/components/Homepage/paperTexture'
 import { createFileRoute } from '@tanstack/react-router'
+import { useState } from "react"
 
 export const Route = createFileRoute('/')({
   component: RouteComponent,
 })
 
 function RouteComponent() {
+
+  const [textReady, setTextReady] = useState(false)
+
   return (
     <div className="bg-black">
       <Navbar />
@@ -31,12 +36,70 @@ function RouteComponent() {
         <div className="absolute top-1/4 z-20 w-full ">
           <div className='flex items-center justify-center text-center'>
             <div className='mx-auto max-w-5xl'>
-              <h1 className='font-serif text-8xl'>Social Media Made Easy. <br className='mb-5'/>
-                  <span className='bg-amber-brand italic'>One Platform.</span>
-                  <span className='underline decoration-amber-brand ml-5'>Scaled for AI.</span>
+              <h1 className='font-serif text-8xl'>
+                  <motion.span
+                    className="block mb-5"
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.4}}
+                  >
+                    Social Media Made Easy.
+                  </motion.span>
+
+                  <motion.span 
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6 , delay: 0.6}}
+                    className='inline-block bg-amber-brand italic'
+                  >
+                    One Platform.
+                  </motion.span>{" "}
+
+                  <motion.span 
+                    className={`animated-underline inline-block ${
+                      textReady ? "underline-ready" : ""
+                    }`}
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.8 }}
+                    onAnimationComplete={() => setTextReady(true)}
+                  >
+                    Scaled for AI.
+                  </motion.span>
               </h1>
             </div>
           </div>
+          <div className="flex items-center justify-center text-center mt-10 text-lg font-sans font-light max-w-4xl mx-auto leading-8">
+            <motion.p
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.8 }}
+            >
+              Skip the expensive social media connectors and automatically create, publish, and manage content without code 
+              at a price that keeps AI automation affordable with developer APIs when you need them. 
+              
+            </motion.p>
+          </div>
+          {/* No code required, but dev APIs included. */}
+          <div className="flex items-center justify-center text-center gap-6 mt-10 text-xl font-display font-light">
+            <motion.button 
+              className="bg-amber-brand border-2 border-amber-500/10 py-2 px-4 text-white rounded-md hover:bg-amber-900 hover:text-gray-500 hover:border-amber-900/0"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.9 }}
+            >
+              Start for free
+            </motion.button>
+            <motion.button 
+              className="bg-none border-2 border-white py-2 px-4 text-white rounded-md hover:bg-amber-600 hover:text-white hover:border-amber-900/20"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 1 }}
+            >
+              More Info
+            </motion.button>
+          </div>
+
           
         </div>
       </section>
