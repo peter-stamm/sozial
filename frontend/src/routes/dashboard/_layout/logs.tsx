@@ -1,6 +1,6 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from "@tanstack/react-router"
 
-export const Route = createFileRoute('/dashboard/_layout/logs')({
+export const Route = createFileRoute("/dashboard/_layout/logs")({
   component: RouteComponent,
 })
 

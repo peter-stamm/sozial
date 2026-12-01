@@ -1,4 +1,4 @@
-import * as React from "react"
+import type * as React from "react"
 import {
   createHighlighterCore,
   type GrammarState,
@@ -108,7 +108,7 @@ export async function loadHighlighter(language: string) {
             >
               {token.content}
             </span>
-          ))
+          )),
         ),
         state: shiki.getLastGrammarState(tokens),
       }

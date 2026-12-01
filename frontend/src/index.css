@@ -2,14 +2,13 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-serif:   "Instrument Serif", Georgia, serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --font-display: "Space Grotesk", Inter, sans-serif;
-  --font-sans:    Inter, system-ui, sans-serif;
-  --font-mono:    "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -185,7 +184,6 @@
     animation: none;
     transform: scaleX(1);
   }
-  
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -195,19 +193,13 @@
   }
 }
 
-
 .hero-glow {
   background:
     /* radial-gradient(
       ellipse 90% 50% at 50% 100%,
       rgb(244 169 59 / 60%) 0%,
       transparent 75%
-    ), */
-    linear-gradient(
-      to top,
-      var(--color-amber-brand) 0%,
-      transparent 18%
-    );
+    ), */ linear-gradient(to top, var(--color-amber-brand) 0%, transparent 18%);
 }
 
 /*   */

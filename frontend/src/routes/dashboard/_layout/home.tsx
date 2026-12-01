@@ -1,7 +1,7 @@
-import { isLoggedIn } from '@/hooks/useAuth'
-import { createFileRoute, redirect } from '@tanstack/react-router'
+import { createFileRoute, redirect } from "@tanstack/react-router"
+import { isLoggedIn } from "@/hooks/useAuth"
 
-export const Route = createFileRoute('/dashboard/_layout/home')({
+export const Route = createFileRoute("/dashboard/_layout/home")({
   component: RouteComponent,
   beforeLoad: async () => {
     if (!isLoggedIn()) {
