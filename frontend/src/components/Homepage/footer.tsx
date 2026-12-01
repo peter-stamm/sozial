@@ -10,8 +10,8 @@ type ResourceProps = {
 function ResourceTab(params: ResourceProps) {
     return (
         <div>
-            <h3 className="font-display text-2xl mb-2">{params.heading}</h3>
-            <div className="indent-2 font-sans">
+            <h3 className="font-display text-2xl mb-2 text-white">{params.heading}</h3>
+            <div className="indent-2 font-sans text-white/80">
                 {params.content.map((item) => (
                     <div key={item.label} className="mb-1">
                         <a  href={item.link}>{item.label}</a>
